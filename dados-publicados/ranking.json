@@ -1,5 +1,5 @@
 {
-  "proximaConquista": 11,
+  "proximaConquista": 12,
   "selecoes": [
     {
       "id": 1,
@@ -70,8 +70,8 @@
       "nome": "Guatemala",
       "bandeira": "/uploads/flag-of-guatemala-fa0e042a.svg",
       "julesRimet": 0,
-      "copas": 1,
-      "ultimaConquista": 9
+      "copas": 2,
+      "ultimaConquista": 11
     },
     {
       "id": 17,
