@@ -5,8 +5,8 @@
       "nome": "Everto Camargo",
       "foto": "/Estatisticas/imagesProfile/outro.jpg",
       "selecao": "Palestina",
-      "gols": 17,
-      "assistencias": 0
+      "gols": 33,
+      "assistencias": 2
     },
     {
       "id": 5,
@@ -14,7 +14,7 @@
       "foto": "/Estatisticas/imagesProfile/outro.jpg",
       "selecao": "Guatemala",
       "gols": 4,
-      "assistencias": 11
+      "assistencias": 20
     },
     {
       "id": 6,
@@ -29,24 +29,24 @@
       "nome": "Hans Schorros",
       "foto": "/uploads/hans-7876a7a4.jpg",
       "selecao": "Paquistão, Palestina",
-      "gols": 0,
-      "assistencias": 4
+      "gols": 8,
+      "assistencias": 10
     },
     {
       "id": 4,
       "nome": "Esqueleto de Barras",
       "foto": "/uploads/esqueleto-3cec6386.jpg",
       "selecao": "Gibraltar, Camboja, Guatemala",
-      "gols": 81,
-      "assistencias": 0
+      "gols": 102,
+      "assistencias": 10
     },
     {
       "id": 1,
       "nome": "Johnny Schorros",
       "foto": "/Estatisticas/imagesProfile/johnnyProfile.png",
       "selecao": "Paquistão, Palestina",
-      "gols": 101,
-      "assistencias": 2
+      "gols": 110,
+      "assistencias": 4
     },
     {
       "id": 2,
