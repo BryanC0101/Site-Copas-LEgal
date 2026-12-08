@@ -1,6 +1,14 @@
 {
   "jogadores": [
     {
+      "id": 8,
+      "nome": "Everto Camargo",
+      "foto": "/Estatisticas/imagesProfile/outro.jpg",
+      "selecao": "Palestina",
+      "gols": 0,
+      "assistencias": 0
+    },
+    {
       "id": 5,
       "nome": "Joseph Schorros",
       "foto": "/Estatisticas/imagesProfile/outro.jpg",
@@ -29,7 +37,7 @@
       "nome": "Esqueleto de Barras",
       "foto": "/uploads/esqueleto-3cec6386.jpg",
       "selecao": "Gibraltar, Camboja, Guatemala",
-      "gols": 52,
+      "gols": 81,
       "assistencias": 0
     },
     {
