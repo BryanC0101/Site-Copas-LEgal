@@ -996,5 +996,30 @@
     "legenda": "",
     "destaque": true,
     "publicado": true
+  },
+  {
+    "id": 40,
+    "titulo": "Palestina sai campeã em uma das maiores finais da história",
+    "tituloLista": "",
+    "data": "10 dez 2026",
+    "dataISO": "2026-12-10",
+    "categoria": "COPA DO MUNDO - FOOTBALL LIFE",
+    "imagem": "/uploads/flag-of-palestine-svg-647ec358.webp",
+    "resumo": "",
+    "subtitulo": "Que final!",
+    "paragrafos": [
+      "Um momento histórico aconteceu, e você foi testemunha de sua grandiosidade!!!",
+      "A anos vemos grandes finais, com seleções tradicionais disputando suas próximas copas do mundo, mas desta vez foi completamente diferente, pois de um lado estava a mais nova seleção campeã do mundo, Guatemala, comandada pelo famoso russo Andrey Malakovitch Djangovsky, e do outro estava a Palestina de Fedo Scafaldi, que sempre deixou claro seu foco em conquistar o título.",
+      "Os dois técnicos já haviam se encontrado em amistosos anteriores, e sempre houveram farpas entre os dois, com um afirmando sua superioridade frente ao outro e discutindo comparações entre suas estrelas em seus times.",
+      "Fedo chegou a declarar publicamente que Andrey era um \"charlatão\", e defendeu a casação do direito do jogador Esqueleto de Barras jogar por qualquer seleção do futebol.",
+      "Já Andrey sempre foi mais calmo em relação aos ataques, mas não desperdiçava momentos oportunuos para atacar o italiano de forma indireta.",
+      "Nesta edição da copa do mundo, as farpas e ataques deram espaço para o campo das táticas e habilidades, e seria nos gramados que tudo seria resolvido.",
+      "--------------------------------",
+      "A tensão"
+    ],
+    "imagemInfo": "",
+    "legenda": "",
+    "destaque": false,
+    "publicado": false
   }
 ]
