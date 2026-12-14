@@ -1,5 +1,5 @@
 {
-  "proximaConquista": 12,
+  "proximaConquista": 13,
   "selecoes": [
     {
       "id": 1,
@@ -80,6 +80,14 @@
       "julesRimet": 0,
       "copas": 1,
       "ultimaConquista": 10
+    },
+    {
+      "id": 18,
+      "nome": "Vietnã",
+      "bandeira": "/images/flags/Flag-Vietnam.webp",
+      "julesRimet": 0,
+      "copas": 1,
+      "ultimaConquista": 12
     }
   ]
 }
