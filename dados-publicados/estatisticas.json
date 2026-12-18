@@ -1,28 +1,28 @@
 {
   "jogadores": [
     {
+      "id": 9,
+      "nome": "E. Camargo Masked",
+      "foto": "/uploads/e-camargo-masked-5383817e.png",
+      "selecao": "Vietnã",
+      "gols": 9,
+      "assistencias": 10
+    },
+    {
       "id": 8,
       "nome": "Everto Camargo",
-      "foto": "/Estatisticas/imagesProfile/outro.jpg",
-      "selecao": "Palestina",
-      "gols": 33,
-      "assistencias": 2
+      "foto": "/uploads/everto-camargo-488b1c43.png",
+      "selecao": "Palestina, Omã",
+      "gols": 37,
+      "assistencias": 10
     },
     {
       "id": 5,
       "nome": "Joseph Schorros",
-      "foto": "/Estatisticas/imagesProfile/outro.jpg",
+      "foto": "/uploads/joseph-schorros-88cc240e.png",
       "selecao": "Guatemala",
       "gols": 4,
       "assistencias": 20
-    },
-    {
-      "id": 6,
-      "nome": "Matteo Vitaioli",
-      "foto": "/Estatisticas/imagesProfile/outro.jpg",
-      "selecao": "Camboja",
-      "gols": 0,
-      "assistencias": 6
     },
     {
       "id": 7,
@@ -38,7 +38,7 @@
       "foto": "/uploads/esqueleto-3cec6386.jpg",
       "selecao": "Gibraltar, Camboja, Guatemala",
       "gols": 136,
-      "assistencias": 10
+      "assistencias": 15
     },
     {
       "id": 1,
@@ -46,7 +46,7 @@
       "foto": "/Estatisticas/imagesProfile/johnnyProfile.png",
       "selecao": "Paquistão, Palestina",
       "gols": 139,
-      "assistencias": 4
+      "assistencias": 5
     },
     {
       "id": 2,
