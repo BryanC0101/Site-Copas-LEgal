@@ -1071,5 +1071,30 @@
     "legenda": "",
     "destaque": true,
     "publicado": true
+  },
+  {
+    "id": 43,
+    "titulo": "Esqueleto de Barras é eleito o melhor jogador da copa!",
+    "tituloLista": "",
+    "data": "18 dez 2026",
+    "dataISO": "2026-12-18",
+    "categoria": "COPA DO MUNDO - FOOTBALL LIFE",
+    "imagem": "/uploads/8c61ac42-a0af-4a65-9a12-c9fa89b7ec8c-ddcea5f6.jpg",
+    "resumo": "",
+    "subtitulo": "Com uma copa espetacular, Esqueleto foi eleito o melhor jogador da copa do mundo.",
+    "paragrafos": [
+      "Depois de marcar 34 gols na copa do mundo e 5 assistências, é impossível não colocá-lo no topo desta vez.",
+      "A briga desta copa foi entre Esqueleto e Johnny Schorros, uma disputa extremamente acirrada assim como sempre, mas temos dados para enaltecer a atuação do receptáculo do futebol e dar a ele o título de melhor da copa, embora foi Johnny Schorros quem ganhou a edição.",
+      "Esqueleto agora é o recordista histórico na categoria de artilheiro de copas do mundo em uma única edição, marcando incríveis 34 gols em apenas uma copa, e ainda dando 5 assistências, ou seja, participando de 39 gols por sua seleção.",
+      "Dentre as participações, esteve uma das mais icônicas da história, marcando 7 gols contra a Argentina na fase de grupos num jogo que o placar foi exatos 7x0.",
+      "Já contra o Catar ele foi ainda maior, marcando 10 gols no jogo, mais um recorde quebrado (que em outro universo, apenas para lembrar, Johnny Schorros havia marcado 9 contra a Holanda) num jogo que terminou em 12x2, o maior placar da história das copas do mundo.",
+      "E em sua despedida da copa do mundo, contra Senegal, Esqueleto foi o único que realmente se esforçou de verdade para não permitir a queda de sua seleção, marcando 3 gols nas semifinais, mas Senegal acabou por retirar-lhe o sonho de seu tri-campeonato com seus 5x3 no fim do segundo tempo.",
+      "Portanto, embora Esqueleto não tenha sido campeão, e embora Johnny Schorros tenha marcado 6 gols contra o Brasil nas quartas de final, é honesto ceder o título de melhor jogador da copa para o jogador possui o espírito do futebol em sí.",
+      "Lembrando que esse não é a bola de ouro, mas sim um prêmio dado ao melhor jogador da copa; a bola de ouro será dada daqui a 3 edições do torneio."
+    ],
+    "imagemInfo": "",
+    "legenda": "",
+    "destaque": false,
+    "publicado": true
   }
 ]
