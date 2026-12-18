@@ -1048,5 +1048,28 @@
     "legenda": "",
     "destaque": true,
     "publicado": true
+  },
+  {
+    "id": 42,
+    "titulo": "Vietnã é o mais novo campeão mundial",
+    "tituloLista": "",
+    "data": "18 dez 2026",
+    "dataISO": "2026-12-18",
+    "categoria": "COPA DO MUNDO - FOOTBALL LIFE",
+    "imagem": "/uploads/a6dfe31a-9fa8-4b2c-9c9e-bb43dadd0d74-af099e82.jpg",
+    "resumo": "",
+    "subtitulo": "Fedo Scafaldi demonstra que ainda é extremamente competitivo.",
+    "paragrafos": [
+      "Se na copa passada quem ficou de fora da final foi Fedo, dessa vez a grande final quase foi novamente surpreendente se Andrey não saísse contra Senegal.",
+      "O Vietnã para chegar até a final sofreu com a lesão de Johnny Schorros logo no início da fase eliminatória da copa, mas não sofreu pareceu ter tantas dificuldades com tal acaso pois dessa vez, como que com uma carta na manga, o estreante jogador E. Camargo Masked estava disposto a colocar o time cada vez mais próximo da grande final.",
+      "Nos 16-avos e nas oitavas de final quem assumiu a responsabilidade foi Camargo Masked, jogador contratado após a saída de Everto Camargo para o time de Omã de Andrey (uma traição vista pelos fãs do jogador). Para preencher a falta de um ponta esquerda decente, o técnico italiano teve que ir do céu ao inferno procurar um jogador, e no último local encontrou o chapeleiro que o apelidou de E. Camargo Masked, uma clara referencia ao ex-jogador.",
+      "E parece que mais uma vez o técnico acertou, pois na final, agora com Johnny Schorros e E. Camargo Masked prontos para atropelar qualquer adversário, que dessa vez seria Senegal.",
+      "Apenas para deixar registrado, Esqueleto de Barras executou 5 assistências e marcando um recorde histórico, com 34 gols no campeonato, algo nunca antes feito em qualquer universo. Desses 34, 7 foram contra a Argentina na fase de grupos e 10 sozinho contra o Catar, no jogo quem também teve um recorde marcado pelo time de Omã como a partida com maior placar da história de todas as copas do mundo, com 12 x 2 para o time de Omã.",
+      "Agora os dois jogadores possuem a mesma quantidade de títulos, mas será que os dois possuem a mesma habilidade e capacidade em campo?"
+    ],
+    "imagemInfo": "",
+    "legenda": "",
+    "destaque": false,
+    "publicado": true
   }
 ]
