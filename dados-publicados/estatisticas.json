@@ -6,7 +6,7 @@
       "foto": "/uploads/e-camargo-masked-5383817e.png",
       "selecao": "Vietnã",
       "gols": 9,
-      "assistencias": 10
+      "assistencias": 15
     },
     {
       "id": 8,
@@ -37,24 +37,24 @@
       "nome": "Esqueleto de Barras",
       "foto": "/uploads/esqueleto-3cec6386.jpg",
       "selecao": "Gibraltar, Camboja, Guatemala, Omã",
-      "gols": 136,
-      "assistencias": 15
+      "gols": 156,
+      "assistencias": 18
     },
     {
       "id": 1,
       "nome": "Johnny Schorros",
       "foto": "/Estatisticas/imagesProfile/johnnyProfile.png",
       "selecao": "Paquistão, Palestina, Vietnã",
-      "gols": 139,
-      "assistencias": 5
+      "gols": 159,
+      "assistencias": 6
     },
     {
       "id": 2,
       "nome": "Cláudio Goodbarras",
       "foto": "/Estatisticas/imagesProfile/claudioProfile.png",
       "selecao": "San Marino, Gibraltar",
-      "gols": 28,
-      "assistencias": 0
+      "gols": 32,
+      "assistencias": 7
     }
   ]
 }
