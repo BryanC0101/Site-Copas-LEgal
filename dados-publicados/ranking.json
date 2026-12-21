@@ -1,5 +1,5 @@
 {
-  "proximaConquista": 13,
+  "proximaConquista": 14,
   "selecoes": [
     {
       "id": 1,
@@ -88,6 +88,14 @@
       "julesRimet": 0,
       "copas": 1,
       "ultimaConquista": 12
+    },
+    {
+      "id": 19,
+      "nome": "Lituânia",
+      "bandeira": "/uploads/1000051915-9cf10d5a.png",
+      "julesRimet": 0,
+      "copas": 1,
+      "ultimaConquista": 13
     }
   ]
 }
