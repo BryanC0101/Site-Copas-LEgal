@@ -1114,5 +1114,23 @@
     "legenda": "",
     "destaque": true,
     "publicado": true
+  },
+  {
+    "id": 45,
+    "titulo": "MACEDÔNIA DO NORTE CONQUISTA A SUPER COPA DE NATAL🎄",
+    "tituloLista": "",
+    "data": "25 dez 2026",
+    "dataISO": "2026-12-25",
+    "categoria": "COPA DO MUNDO - FOOTBALL LIFE",
+    "imagem": "/uploads/trofeu-natalino-no-estadio-7b99daba.png",
+    "resumo": "",
+    "subtitulo": "Fedo Scafaldi leva um título inédito em sua primeira temporada na Macedônia do Norte",
+    "paragrafos": [
+      "Escrevo depois"
+    ],
+    "imagemInfo": "",
+    "legenda": "",
+    "destaque": true,
+    "publicado": true
   }
 ]
