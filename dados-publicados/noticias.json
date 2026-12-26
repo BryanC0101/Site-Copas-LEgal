@@ -1096,5 +1096,23 @@
     "legenda": "",
     "destaque": true,
     "publicado": true
+  },
+  {
+    "id": 44,
+    "titulo": "O impossível aconteceu, Lituânia é campeã da copa do mundo!!!!!!!!",
+    "tituloLista": "",
+    "data": "25 dez 2026",
+    "dataISO": "2026-12-25",
+    "categoria": "COPA DO MUNDO - FOOTBALL LIFE",
+    "imagem": "/uploads/1000051915-9cf10d5a.png",
+    "resumo": "",
+    "subtitulo": "",
+    "paragrafos": [
+      "ESCREVO DEPOIS"
+    ],
+    "imagemInfo": "",
+    "legenda": "",
+    "destaque": true,
+    "publicado": true
   }
 ]
