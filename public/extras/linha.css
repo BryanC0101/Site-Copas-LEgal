@@ -1,0 +1,29 @@
+#tempo,.final{--ouro:#e8bf5a;--noite:#071126;--luz:#f7f4ea;font-family:'Big Shoulders Display',Impact,sans-serif}
+.palco{position:relative;overflow:hidden;color:var(--luz);background:radial-gradient(ellipse at 50% -20%,#2b4c8c,var(--noite) 65%);border-block:1px solid #e8bf5a55}
+.trilho{display:flex;gap:1rem;overflow-x:auto;padding:3rem 45%  3rem 3rem;cursor:grab;scrollbar-color:var(--ouro) transparent;user-select:none;-webkit-user-select:none}
+.trilho img{pointer-events:none}
+.palco .no{flex:0 0 190px;display:flex;flex-direction:column;align-items:center;gap:.5rem;background:none;border:0;color:inherit;font:600 1.3rem 'Big Shoulders Display',sans-serif;cursor:pointer;position:relative;transition:transform .3s}
+.no:before{content:'';position:absolute;top:205px;left:-.5rem;right:-.5rem;height:3px;background:var(--ouro);box-shadow:0 0 14px var(--ouro)}
+.no strong{font-size:2rem;font-weight:900}.no small{height:1.2em;color:var(--ouro)}
+.no .taca{height:110px;object-fit:contain;filter:drop-shadow(0 0 14px #e8bf5a88)}
+.no .band{width:110px;height:74px;object-fit:cover;margin-top:2.2rem;border-radius:4px;border:2px solid var(--ouro)}
+.no:hover,.no:focus-visible,.no.ativo{transform:translateY(-10px)}.no.ativo .band,.no.grande .band{box-shadow:0 0 30px var(--ouro)}.no.grande .taca{transform:scale(1.2)}
+.semfoto{display:grid;place-items:center;background:#1c2d52;color:var(--ouro);font-size:2rem}
+.palco .seta{position:absolute;z-index:2;top:45%;left:8px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ouro);background:var(--noite);color:var(--ouro);font-size:1.8rem;cursor:pointer}.palco .seta.dir{left:auto;right:8px}
+.po{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--ouro);pointer-events:none;animation:po 7s ease-in-out infinite alternate}
+@keyframes po{to{transform:translateY(-40px);opacity:.1}}
+.final{width:min(1000px,96vw);max-height:92vh;padding:0;border:1px solid var(--ouro);border-radius:14px;background:radial-gradient(ellipse at 50% 0,#27457f,var(--noite) 55%);color:var(--luz);text-align:center;font-size:1.25rem}
+.final::backdrop,.zoom::backdrop{background:#000c}.final[open]{animation:abre .5s ease-out}
+@keyframes abre{from{opacity:0;transform:scale(.92)}}
+.folha{padding:clamp(1rem,4vw,3rem)}.final h2{font-size:clamp(3rem,9vw,6rem);margin:0;color:var(--luz)}.final h3{font-size:2.2rem;color:var(--ouro);margin:2.5rem 0 1rem}
+.trofeu{height:150px;filter:drop-shadow(0 0 30px #e8bf5acc)}.quando{color:#b9c6e4}.historia{max-width:65ch;margin:1.5rem auto;line-height:1.5}
+.placar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem}.placar>strong{font-size:clamp(3rem,11vw,7.5rem);color:var(--ouro);text-shadow:0 0 30px #e8bf5a88}
+.time{display:flex;flex-direction:column;align-items:center;overflow-wrap:anywhere}.time .band{width:min(100%,180px);aspect-ratio:3/2;object-fit:cover;border-radius:6px}.ouro .band{box-shadow:0 0 35px var(--ouro)}.time b{font-size:clamp(1.3rem,4vw,2.4rem)}
+.premios,.galeria{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.premios article{border:1px solid #e8bf5a66;outline:4px double #e8bf5a33;outline-offset:-10px;padding:18px;background:#0b1a38;animation:abre .5s backwards;transition:transform .25s,box-shadow .25s}.premios article:hover{transform:translateY(-6px);box-shadow:0 10px 30px #e8bf5a44}
+.premios .rosto{width:100%;aspect-ratio:4/5;object-fit:cover}.premios em{display:block;color:var(--ouro);font-style:normal}.premios b{font-size:1.7rem}.mini{width:28px;margin-right:6px;vertical-align:middle}.final a{color:var(--ouro)}
+.galeria button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in}.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:filter .3s}.galeria button:hover img{filter:brightness(1.25)}
+.zoom{background:var(--noite);color:#fff;border:0;text-align:center;max-width:94vw}.zoom img{max-width:100%;max-height:75vh;display:block;margin:auto}.zoom[open]{animation:abre .3s}
+.fechar{float:right;font-size:2rem;background:none;border:0;color:var(--luz);cursor:pointer}.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem}.nav button{font:inherit;padding:.5rem 1rem;background:none;color:var(--ouro);border:1px solid var(--ouro);cursor:pointer}
+@media(max-width:600px){.palco .seta{display:none}.trilho{scroll-snap-type:x mandatory;padding-left:1rem}.no{scroll-snap-align:center}}
+@media(prefers-reduced-motion:reduce){.po,.final *,.final,.zoom,.no{animation:none!important;transition:none!important}}

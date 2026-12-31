@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin · Torcida</title>
+<style>body{font:15px system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px}input,textarea,select,button{font:inherit;padding:8px;box-sizing:border-box}textarea,input{width:100%}button{cursor:pointer;margin:4px 4px 4px 0}fieldset{margin:10px 0;border:1px solid #999;border-radius:8px}#m{position:sticky;bottom:0;background:#222;color:#fff;padding:8px}</style></head><body>
+<a href="/admin/">← Voltar ao admin</a><h1>Torcida e personagens</h1>
+<label>Seleção do Fedo<input id="timeFedo"></label><label>Seleção do Andrey<input id="timeAndrey"></label>
+<label>História que os comentários seguem<textarea id="historia" rows="10"></textarea></label>
+<label>Memória de enredo (a IA atualiza a cada notícia da temporada; corrija à vontade)<textarea id="enredo" rows="8"></textarea></label>
+<h2>Personagens</h2><div id="lista"></div><button id="novo">+ Personagem</button>
+<fieldset><legend>Criar com IA</legend><textarea id="pedido" rows="3" placeholder="Ex.: 6 contra o Johnny (2 muito contra), 3 imparciais, 4 fãs do Cláudio"></textarea><button id="ia">Criar personagens</button></fieldset>
+<button id="salvar">Salvar</button><button id="gerar">Salvar e gerar posts</button><button id="apagar">Apagar posts</button><p id="m" role="status">Carregando…</p>
+<script>
+const $=id=>document.getElementById(id);let csrf,certeza=0;
+async function api(metodo,url,corpo){const r=await fetch(url,{method:metodo,headers:{'Content-Type':'application/json','X-CSRF-Token':csrf||''},body:corpo&&JSON.stringify(corpo)});const d=await r.json();if(!r.ok)throw Error(d.erro||r.status);return d;}
+function cartao(p={lado:'n'}){const f=document.createElement('fieldset');f.className='p';
+f.innerHTML='<input data-k="nome" placeholder="Nome"><input data-k="usuario" placeholder="usuario (sem @)"><select data-k="lado"><option value="f">Torce pelo Fedo</option><option value="a">Torce pelo Andrey</option><option value="n">Neutro</option></select><textarea data-k="comportamento" rows="2" placeholder="Como se porta"></textarea><button>Remover</button>';
+f.querySelectorAll('[data-k]').forEach(e=>e.value=p[e.dataset.k]||'');f.querySelector('button').onclick=()=>f.remove();$('lista').append(f);}
+const dados=()=>({timeFedo:$('timeFedo').value,timeAndrey:$('timeAndrey').value,historia:$('historia').value,enredo:$('enredo').value,personagens:[...document.querySelectorAll('.p')].map(f=>Object.fromEntries([...f.querySelectorAll('[data-k]')].map(e=>[e.dataset.k,e.value])))});
+function mostrar(c){for(const k of ['timeFedo','timeAndrey','historia','enredo'])$(k).value=c[k];$('lista').textContent='';c.personagens.forEach(cartao);}
+const salvar=async()=>mostrar(await api('PUT','/api/admin/torcida',dados()));
+function ligar(id,fn){$(id).onclick=async()=>{const b=$(id);b.disabled=true;$('m').textContent='Aguarde…';try{$('m').textContent=await fn();}catch(e){$('m').textContent=e.message;}b.disabled=false;};}
+$('novo').onclick=()=>cartao();
+ligar('salvar',async()=>{await salvar();return 'Salvo!';});
+ligar('gerar',async()=>{await salvar();return (await api('POST','/api/admin/torcida',{})).total+' posts gerados!';});
+ligar('ia',async()=>{await salvar();const r=await api('POST','/api/admin/torcida',{acao:'personagens',pedido:$('pedido').value});r.personagens.forEach(cartao);return r.personagens.length+' criados. Revise e clique em Salvar.';});
+ligar('apagar',async()=>{if(!certeza++)return 'Clique de novo para apagar todos os posts.';certeza=0;await api('DELETE','/api/admin/torcida');return 'Posts apagados.';});
+(async()=>{try{const s=await api('GET','/api/admin/status');if(!s.logado){$('m').textContent='Faça login em /admin/ e volte aqui.';return;}csrf=s.csrf;mostrar(await api('GET','/api/admin/torcida'));$('m').textContent='Pronto.';}catch(e){$('m').textContent=e.message;}})();
+</script></body></html>
