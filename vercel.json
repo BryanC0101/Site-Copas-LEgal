@@ -1,5 +1,5 @@
 {
-  "ignoreCommand": "git log -1 --pretty=%s | grep -qF '[feed]'",
+  "git": { "deploymentEnabled": { "dados": false } },
   "version": 2,
   "builds": [
     { "src": "api/index.js", "use": "@vercel/node", "config": { "maxDuration": 60 } },

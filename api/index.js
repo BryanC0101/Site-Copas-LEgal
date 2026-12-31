@@ -101,26 +101,26 @@ function decryptCredentials(record) {
 async function getCredentials() { const stored=await readRepoJSON(ADMIN_PATH,null); return decryptCredentials(stored); }
 function safeEqual(a,b) { const aa=Buffer.from(String(a)); const bb=Buffer.from(String(b)); return aa.length===bb.length && aa.length>0 && crypto.timingSafeEqual(aa,bb); }
 
-async function gh(pathname, options = {}) {
+async function gh(pathname, options = {}, branch = BRANCH) {
   if (!TOKEN) fail('Integração GitHub não configurada. Configure GITHUB_TOKEN no Vercel.', 503);
-  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${pathname.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(BRANCH)}`;
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${pathname.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(branch)}`;
   const r = await fetch(url, { ...options, headers: { Accept:'application/vnd.github+json', Authorization:`Bearer ${TOKEN}`, 'X-GitHub-Api-Version':'2022-11-28', ...(options.headers||{}) } });
   if (r.status === 404) return null;
   const data = await r.json().catch(()=>({}));
   if (!r.ok) { const e = new Error(data.message || `GitHub respondeu ${r.status}.`); e.status = r.status === 409 || r.status === 422 ? 409 : 502; throw e; }
   return data;
 }
-async function readRepoJSON(file, fallback) {
-  const item = await gh(file);
+async function readRepoJSON(file, fallback, branch = BRANCH) {
+  const item = await gh(file, {}, branch);
   if (!item) return fallback;
   try { return JSON.parse(Buffer.from(item.content.replace(/\n/g,''),'base64').toString('utf8')); }
   catch { fail(`O arquivo ${file} no GitHub contém JSON inválido.`, 500); }
 }
-async function writeRepoFile(file, content, message, expectedSha) {
+async function writeRepoFile(file, content, message, expectedSha, branch = BRANCH) {
   // O SHA evita sobrescrever silenciosamente uma edição concorrente.
   let old = expectedSha;
-  if (old === undefined) { const current = await gh(file); old = current && current.sha; }
-  const body = { message, content: Buffer.from(content).toString('base64'), branch: BRANCH };
+  if (old === undefined) { const current = await gh(file, {}, branch); old = current && current.sha; }
+  const body = { message, content: Buffer.from(content).toString('base64'), branch };
   if (old) body.sha = old;
   const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${file.split('/').map(encodeURIComponent).join('/')}`;
   const r = await fetch(url,{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${TOKEN}`,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -133,7 +133,28 @@ async function seedJSON(file, fallback) {
   try{return JSON.parse(fs.readFileSync(path.join(SEED,file.split('/').pop()),'utf8'));}catch{return fallback;}
 }
 async function getConfig() { return { ...DEFAULT_CONFIG, ...(await seedJSON(CONFIG_PATH,{})) }; }
-const ioTorcida = { ler: (n,d) => readRepoJSON(`${DATA_DIR}/${n}`,d), gravar: (n,d) => writeRepoFile(`${DATA_DIR}/${n}`,JSON.stringify(d)+'\n',`[feed] ${n}`), noticias: () => getNews() };
+// Dados automáticos vão para o ramo "dados", que a Vercel não publica (não gasta deploys).
+const RAMO_DADOS = 'dados';
+const DO_ADMIN = ['extras.json','estatisticas.json','ranking.json','noticias.json','config.json'];
+let ramoPronto = false;
+async function garantirRamo() {
+  if (ramoPronto) return;
+  const api = `https://api.github.com/repos/${OWNER}/${REPO}/git`, headers = { Accept:'application/vnd.github+json', Authorization:`Bearer ${TOKEN}`, 'X-GitHub-Api-Version':'2022-11-28' };
+  if (!(await fetch(`${api}/ref/heads/${RAMO_DADOS}`, { headers })).ok) {
+    const base = await (await fetch(`${api}/ref/heads/${encodeURIComponent(BRANCH)}`, { headers })).json();
+    const r = await fetch(`${api}/refs`, { method:'POST', headers, body: JSON.stringify({ ref:`refs/heads/${RAMO_DADOS}`, sha: base.object?.sha }) });
+    if (!r.ok && r.status !== 422) fail('Não foi possível criar o ramo de dados no GitHub.', 502);
+  }
+  ramoPronto = true;
+}
+const ioTorcida = {
+  ler: async (n,d) => {
+    const file = `${DATA_DIR}/${n}`;
+    if (!DO_ADMIN.includes(n)) { const v = await readRepoJSON(file, null, RAMO_DADOS); if (v !== null) return v; }
+    return readRepoJSON(file, d);
+  },
+  gravar: async (n,d) => { await garantirRamo(); return writeRepoFile(`${DATA_DIR}/${n}`, JSON.stringify(d)+'\n', `[dados] ${n}`, undefined, RAMO_DADOS); },
+  noticias: () => getNews() };
 async function getNews() { return await seedJSON(NEWS_PATH,[]); }
 async function getRanking() { const d = await seedJSON(RANKING_PATH,{}); return { proximaConquista: Number(d.proximaConquista)||1, selecoes: Array.isArray(d.selecoes)?d.selecoes:[] }; }
 async function getStats() { const d = await seedJSON(STATS_PATH,{}); return { jogadores: Array.isArray(d.jogadores)?d.jogadores:[] }; }
