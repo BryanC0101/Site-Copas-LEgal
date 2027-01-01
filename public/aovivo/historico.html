@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Histórico de amistosos</title><style>body{margin:0;padding:16px;background:#eef0f2;color:#16181c;font-family:system-ui,sans-serif}main{max-width:760px;margin:auto}</style></head><body>
+<main><a href="/">← PES21</a><h1>Amistosos: últimos 20 resultados</h1><div id="am-hist">Carregando…</div><h1>Partidas oficiais e especiais</h1><div id="av-hist"></div><button id="mais" hidden>Ver partidas mais antigas</button></main>
+<script src="/aovivo/aovivo.js"></script><script src="/aovivo/amistosos.js"></script><script>fetch('/api/aovivo').then(r=>r.json()).then(d=>{const l=[...(d.historico||[])],div=document.getElementById('av-hist'),b=document.getElementById('mais'),el=AoVivo.el;
+const mais=()=>{l.splice(0,10).forEach(j=>{const c=el('div','av-cartao');c.append(el('small',null,new Date(j.fim).toLocaleDateString('pt-BR')),AoVivo.placar(j),el('p',null,j.eventos.filter(e=>e.tipo.includes('gol')&&e.jogador).map(e=>`⚽ ${e.jogador} (${j[e.lado]||''})`).join(' · ')));div.append(c);});b.hidden=!l.length;};
+b.onclick=mais;mais();if(!div.children.length)div.textContent='Nenhuma partida salva ainda.';});</script><script src="/comum/menu.js"></script>
+</body></html>
