@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin · Torcida</title><style>body{font:15px system-ui,sans-serif;max-width:640px;margin:auto;padding:16px}input,select,textarea,button{font:inherit;padding:9px;box-sizing:border-box}label{display:block;margin:10px 0}label>*{width:100%}button{margin:4px 4px 4px 0;cursor:pointer}</style></head><body>
+<a href="/admin/">← Voltar ao admin</a><h1>Torcida</h1>
+<label>Seleção de Fedo Scafaldi<input id="timeFedo"></label><label>Seleção de Andrey Djangovsky<input id="timeAndrey"></label>
+<label>Intensidade das brigas<select id="briga"><option value="alta">Alta</option><option value="média">Média</option><option value="baixa">Baixa</option></select></label>
+<label>Palavrões<select id="xingar"><option value="sim">Liberados</option><option value="nao">Sem palavrões</option></select></label>
+<label>Ritmo dos comentários<select id="ritmo"><option value="agitado">Agitado (gasta mais cota)</option><option value="normal">Normal</option><option value="calmo">Calmo (gasta menos)</option></select></label>
+<label>Observação extra (opcional)<textarea id="obs" rows="3"></textarea></label>
+<button id="salvar">Salvar</button><button id="gerar">Salvar e gerar comentários</button><button id="apagar">Apagar comentários</button><p id="m" role="status">Carregando…</p>
+<script>
+const $=i=>document.getElementById(i),C=['timeFedo','timeAndrey','briga','xingar','ritmo','obs'];let csrf;
+async function api(m,c){const r=await fetch('/api/admin/torcida',{method:m,headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:c&&JSON.stringify(c)}),d=await r.json();if(!r.ok)throw Error(d.erro);return d;}
+const salvar=()=>api('PUT',Object.fromEntries(C.map(k=>[k,$(k).value])));
+const ligar=(id,f)=>$(id).onclick=async()=>{$('m').textContent='Aguarde…';try{$('m').textContent=await f();}catch(e){$('m').textContent=e.message;}};
+ligar('salvar',async()=>{await salvar();return 'Salvo! As seleções valem para os próximos jogos sorteados.';});
+ligar('gerar',async()=>{await salvar();return (await api('POST',{})).total+' comentários gerados!';});
+ligar('apagar',async()=>{if(!confirm('Apagar todos os comentários?'))return '';await api('DELETE');return 'Apagados.';});
+(async()=>{const s=await (await fetch('/api/admin/status')).json();if(!s.logado){$('m').textContent='Faça login em /admin/ e volte aqui.';return;}csrf=s.csrf;const d=await api('GET');C.forEach(k=>$(k).value=d[k]||'');$('m').textContent='Pronto.';})();
+</script></body></html>

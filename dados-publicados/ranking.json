@@ -1,0 +1,109 @@
+{
+  "proximaConquista": 15,
+  "selecoes": [
+    {
+      "id": 1,
+      "nome": "Brasil",
+      "bandeira": "/images/flags/brasil.webp",
+      "julesRimet": 3,
+      "copas": 3,
+      "ultimaConquista": 7
+    },
+    {
+      "id": 3,
+      "nome": "Itália",
+      "bandeira": "/images/flags/italia.svg",
+      "julesRimet": 2,
+      "copas": 2,
+      "ultimaConquista": 0
+    },
+    {
+      "id": 5,
+      "nome": "Alemanha",
+      "bandeira": "/images/flags/alemanha.svg",
+      "julesRimet": 1,
+      "copas": 3,
+      "ultimaConquista": 0
+    },
+    {
+      "id": 9,
+      "nome": "Espanha",
+      "bandeira": "/images/flags/espanha.svg",
+      "julesRimet": 0,
+      "copas": 4,
+      "ultimaConquista": 6
+    },
+    {
+      "id": 8,
+      "nome": "Argentina",
+      "bandeira": "/images/flags/argentina.webp",
+      "julesRimet": 0,
+      "copas": 3,
+      "ultimaConquista": 0
+    },
+    {
+      "id": 11,
+      "nome": "França",
+      "bandeira": "/images/flags/franca.png",
+      "julesRimet": 0,
+      "copas": 2,
+      "ultimaConquista": 0
+    },
+    {
+      "id": 12,
+      "nome": "Uruguai",
+      "bandeira": "/images/flags/uruguai.webp",
+      "julesRimet": 2,
+      "copas": 0,
+      "ultimaConquista": 0
+    },
+    {
+      "id": 15,
+      "nome": "Inglaterra",
+      "bandeira": "/images/flags/inglaterra.webp",
+      "julesRimet": 1,
+      "copas": 1,
+      "ultimaConquista": 8
+    },
+    {
+      "id": 16,
+      "nome": "Guatemala",
+      "bandeira": "/uploads/flag-of-guatemala-fa0e042a.svg",
+      "julesRimet": 0,
+      "copas": 2,
+      "ultimaConquista": 11
+    },
+    {
+      "id": 17,
+      "nome": "Palestina",
+      "bandeira": "/uploads/flag-of-palestine-svg-6351fb1f.webp",
+      "julesRimet": 0,
+      "copas": 1,
+      "ultimaConquista": 10
+    },
+    {
+      "id": 18,
+      "nome": "Vietnã",
+      "bandeira": "/images/flags/Flag-Vietnam.webp",
+      "julesRimet": 0,
+      "copas": 1,
+      "ultimaConquista": 12
+    },
+    {
+      "id": 19,
+      "nome": "Lituânia",
+      "bandeira": "/uploads/1000051915-9cf10d5a.png",
+      "julesRimet": 0,
+      "copas": 1,
+      "ultimaConquista": 13
+    },
+    {
+      "id": 20,
+      "nome": "Hungria",
+      "bandeira": "/uploads/flag-of-hungary-1be4d721.svg",
+      "julesRimet": 0,
+      "copas": 1,
+      "ultimaConquista": 14
+    }
+  ]
+}

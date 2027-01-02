@@ -1,0 +1,27 @@
+.av-placar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:linear-gradient(135deg,#0d1b2a,#1b3a4b);color:#fff;border-radius:16px;padding:20px;text-align:center;font-family:system-ui,sans-serif}
+.av-time img{width:72px;height:48px;object-fit:cover;border-radius:6px;display:block;margin:0 auto 8px}.av-meio strong{display:block;font-size:40px;white-space:nowrap}.av-meio small{display:block}
+.av-vivo{color:#ff5a5f;font-weight:700}.av-cartao{display:block;max-width:760px;margin:16px auto;text-decoration:none;color:inherit;padding:0 12px}.av-ver{display:block;text-align:center;margin-top:6px}
+#av-linha{list-style:none;padding:0}#av-linha li{display:grid;grid-template-columns:44px 30px 1fr;gap:6px;background:#fff;color:#16181c;border-radius:10px;padding:12px;margin:8px 0}#av-linha li.gol{border-left:5px solid #16a34a}#av-linha p{margin:4px 0 0}.av-min{font-weight:700}
+.am-gols{display:grid;grid-template-columns:1fr 1fr;gap:12px;white-space:pre-line;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:8px 0}#am-hist .av-cartao,.av-cartao+.av-ver{margin-bottom:12px}
+.av-cartao{position:relative;overflow:hidden}
+.av-comp{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 10px;padding:6px 13px;border-radius:999px;background:#e8eef3;color:#26374a;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.035em;text-align:center}
+.av-comp small{font-size:10px;opacity:.78}
+.av-torneio-copa{padding:15px 15px 9px;border-radius:20px;background:linear-gradient(145deg,#173b78,#6a2c91 58%,#d19232);box-shadow:0 14px 36px #4230782b}
+.av-torneio-copa .av-comp{color:#4a2d00;background:linear-gradient(100deg,#ffe9a1,#fff7d1,#f6c968);box-shadow:0 3px 14px #ffc84e48}
+.av-torneio-copa .av-placar{background:linear-gradient(125deg,#0d3d70,#235f91 48%,#7a3f80);border:1px solid #ffffff3b;box-shadow:inset 0 1px #ffffff25}
+.av-torneio-copa .av-time img{box-shadow:0 0 0 3px #ffe59a,0 0 0 6px #ffffff35}
+.av-torneio-personalizado{padding:13px 13px 8px;border-radius:18px;background:linear-gradient(135deg,#e8f0f2,#f4f0e8);border:1px solid #d8e2df}
+.av-torneio-personalizado .av-comp{background:#d9e9e5;color:#15564b}
+.av-torneio-personalizado .av-placar{background:linear-gradient(135deg,#164b48,#286b66)}
+.av-score{position:relative}
+.av-score-gol{animation:av-score-flash 1.15s ease-in-out 2;color:#fff19a!important;text-shadow:0 0 22px #facc15}
+.av-score-gol:after{content:'⚽';position:absolute;z-index:2;left:50%;top:-15px;font-size:24px;animation:av-ball-fly 1.35s cubic-bezier(.2,.75,.3,1) forwards}
+.av-gol-mandante .av-time:first-child,.av-gol-visitante .av-time:last-child{animation:av-team-goal .8s ease-in-out 2}
+@keyframes av-score-flash{50%{transform:scale(1.16);filter:brightness(1.45)}}
+@keyframes av-ball-fly{0%{opacity:0;transform:translate(-50%,34px) rotate(-45deg)}18%{opacity:1}100%{opacity:0;transform:translate(94px,-65px) rotate(340deg)}}
+@keyframes av-team-goal{50%{transform:scale(1.045);filter:brightness(1.25)}}
+.av-historico{max-width:760px;margin:26px auto 0;padding:20px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;color:#172033;font-family:system-ui,sans-serif}
+.av-hist-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.av-hist-head h2{font-size:20px;margin:0}.av-hist-kicker{font-size:10px;font-weight:850;letter-spacing:.12em;color:#51728e}
+.av-hist-list{display:grid;gap:8px}.av-hist-item{padding:12px 13px;background:#f5f8fb;border:1px solid #e5ecf2;border-radius:11px}.av-hist-times{font-size:15px}.av-hist-meta{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:5px;font-size:12px;color:#64748b}.av-hist-empty{margin:0;padding:12px 0;color:#64748b}
+@media(prefers-reduced-motion:reduce){.av-score-gol,.av-score-gol:after,.av-gol-mandante .av-time:first-child,.av-gol-visitante .av-time:last-child{animation:none}}
+@media(max-width:520px){.av-placar{gap:7px;padding:15px 9px}.av-time img{width:54px;height:38px}.av-meio strong{font-size:34px}.av-comp{font-size:11px}.av-historico{padding:15px;margin-left:4px;margin-right:4px}}

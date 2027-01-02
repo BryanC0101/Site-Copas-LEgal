@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin · Copas do Mundo</title><style>body{font:15px system-ui,sans-serif;max-width:900px;margin:auto;padding:14px;background:#f2f0ea}input,select,button{font:inherit;padding:8px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}button{cursor:pointer;background:#fff;margin:2px}button.on,button.forte{background:#5c0a30;color:#fff}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}section{background:#fff;border-radius:12px;padding:10px}.t{display:flex;gap:6px;align-items:center;margin:4px 0;background:#fff}.t input{flex:1;min-width:0}.p{cursor:grab;touch-action:none;user-select:none;padding:6px;font-weight:700}.t.arrasta{opacity:.5;outline:2px dashed #5c0a30}.t img{width:28px;height:19px;object-fit:cover}
+.j{display:grid;grid-template-columns:1fr 52px 52px 1fr;gap:6px;align-items:center;background:#fff;border-radius:10px;padding:8px;margin:6px 0}.j span:last-of-type{text-align:right}.j .pen{grid-column:2/4;display:flex;gap:6px}.j input{width:52px}#m{position:sticky;bottom:0;background:#111;color:#fff;padding:10px;border-radius:8px}</style></head><body>
+<a href="/admin/">← Voltar ao admin</a><h1>🏆 Copas do Mundo</h1><p>Escreva os países (a bandeira aparece sozinha). Arraste pelo ☰ até a posição final, marque <b>Grupo encerrado</b> e escolha os <b>8 terceiros</b> que avançam. Depois lance os placares do mata-mata.</p>
+<select id="ed"></select><button id="nova">+ Nova Copa</button><button id="apagar">Apagar esta</button><div><button id="ab0" class="on">Grupos</button><button id="ab1">Eliminatórias</button></div><div id="c"></div><button class="forte" id="salvar">Salvar</button><p id="m" role="status">Carregando…</p>
+<script src="/aovivo/aovivo.js"></script><script>
+(()=>{const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};let csrf,lista=[],vista=[],e,aba=0;
+const nova=()=>({id:Date.now(),grupos:Array.from({length:12},()=>({times:['','','',''],definido:false,passa3:false})),placares:{}});
+const api=async corpo=>{const r=await fetch('/api/admin/torcida',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({acao:'mundial',...corpo})}),d=await r.json();if(!r.ok)throw Error(d.erro);lista=d.edicoes;vista=d.vista;return d;};
+function caixa(texto,v,fn){const l=el('label'),i=el('input');i.type='checkbox';i.checked=v;i.onchange=()=>fn(i.checked);l.append(i,' '+texto);return[l,i];}
+function grupos(){const g=el('div','g');e.grupos.forEach((x,k)=>{const s=el('section'),linhas=el('div');s.append(el('h3',null,'Grupo '+'ABCDEFGHIJKL'[k]),linhas);
+ const [def,idef]=caixa('Grupo encerrado',x.definido,v=>x.definido=v),[ter]=caixa('3º colocado avança',x.passa3,v=>{x.passa3=v;contar();});
+ const pintar=()=>linhas.replaceChildren(...x.times.map((t,i)=>{const d=el('div','t'),p=el('span','p','☰'),inp=el('input'),f=el('img');inp.value=t;inp.placeholder=(i+1)+'º país';
+  const bandeira=()=>{const u=AoVivo.bandeira(inp.value);f.src=u;f.style.visibility=u?'visible':'hidden';f.alt='';};bandeira();inp.oninput=()=>{x.times[i]=inp.value;bandeira();};
+  p.onpointerdown=v=>{v.preventDefault();let de=i;d.classList.add('arrasta');
+   const mover=m=>{const alvo=[...linhas.children].findIndex(c=>{const r=c.getBoundingClientRect();return m.clientY>=r.top&&m.clientY<=r.bottom;});if(alvo<0||alvo===de)return;const [n]=x.times.splice(de,1);x.times.splice(alvo,0,n);const no=linhas.children[de];linhas.insertBefore(no,alvo>de?linhas.children[alvo].nextSibling:linhas.children[alvo]);de=alvo;};
+   const soltar=()=>{removeEventListener('pointermove',mover);removeEventListener('pointerup',soltar);removeEventListener('pointercancel',soltar);if(de!==i){x.definido=idef.checked=true;}pintar();};
+   addEventListener('pointermove',mover);addEventListener('pointerup',soltar);addEventListener('pointercancel',soltar);};
+  d.append(p,el('b',null,(i+1)+'º'),f,inp);return d;}));
+ pintar();s.append(def,el('br'),ter);g.append(s);});return g;}
+function contar(){$('m').textContent=`Terceiros marcados: ${e.grupos.filter(x=>x.passa3).length} de 8.`;}
+function mata(){const w=el('div'),v=vista.find(x=>x.id===e.id);if(!v){w.textContent='Salve os grupos primeiro.';return w;}
+ [...v.fases,{nome:'3º lugar',jogos:[v.terceiro]}].forEach(f=>{w.append(el('h3',null,f.nome));f.jogos.forEach(j=>{const s=el('div','j');if(!j.a.time||!j.b.time){s.append(el('span',null,j.a.time||j.a.vaga||'A definir'),el('span'),el('span'),el('span',null,j.b.time||j.b.vaga||'A definir'));w.append(s);return;}
+  const p=e.placares[j.id]?.times===j.chave?e.placares[j.id]:{times:j.chave,g:['',''],p:['','']};const n=(campo,i)=>{const x=el('input');x.type='number';x.min=0;x.value=p[campo]?.[i]??'';x.setAttribute('aria-label',(campo==='g'?'Gols ':'Pênaltis ')+(i?j.b.time:j.a.time));x.oninput=()=>{p[campo][i]=x.value;e.placares[j.id]=p;};return x;};
+  const pen=el('div','pen');pen.append(n('p',0),n('p',1));s.append(el('span',null,j.a.time),n('g',0),n('g',1),el('span',null,j.b.time),el('small',null,'Pênaltis, se empatar:'),pen);w.append(s);});});return w;}
+function desenhar(){$('ed').replaceChildren(...lista.map((x,i)=>new Option(`${lista.length-i}ª edição`,x.id)));if(!lista.some(x=>x.id===e.id))$('ed').add(new Option('Nova (não salva)',e.id),0);$('ed').value=e.id;
+ $('ab0').className=aba?'':'on';$('ab1').className=aba?'on':'';$('c').replaceChildren(aba?mata():grupos());}
+$('ed').onchange=()=>{e=lista.find(x=>x.id===+$('ed').value)||e;desenhar();};
+$('nova').onclick=()=>{e=nova();aba=0;desenhar();};$('ab0').onclick=()=>{aba=0;desenhar();};$('ab1').onclick=()=>{aba=1;desenhar();};
+async function enviar(corpo,ok){$('m').textContent='Salvando…';try{await api(corpo);e=lista.find(x=>x.id===e.id)||lista[0]||nova();desenhar();$('m').textContent=ok;return true;}catch(x){$('m').textContent=x.message||'Falhou.';return false;}}
+$('salvar').onclick=async()=>{const n=e.grupos.filter(x=>x.passa3).length,falta=e.grupos.flatMap(g=>g.times).filter(t=>t&&!AoVivo.bandeira(t));await enviar({op:'salvar',edicao:e},falta.length?'Salvo, mas sem bandeira para: '+falta.join(', '):e.grupos.every(g=>g.definido)&&n!==8?`Salvo. Marque exatamente 8 terceiros para montar os 16-avos (há ${n}).`:'Salvo!');};
+$('apagar').onclick=()=>{if(confirm('Apagar esta Copa do histórico?')){const id=e.id;e=nova();enviar({op:'apagar',id},'Apagada.');}};
+(async()=>{try{const s=await (await fetch('/api/admin/status')).json();if(!s.logado){$('m').textContent='Faça login em /admin/ e volte aqui.';return;}csrf=s.csrf;await api({});e=lista[0]||nova();desenhar();$('m').textContent='Pronto.';}catch{$('m').textContent='Não foi possível carregar.';}})();})();
+</script></body></html>

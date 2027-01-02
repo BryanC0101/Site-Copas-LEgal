@@ -1,0 +1,60 @@
+{
+  "jogadores": [
+    {
+      "id": 9,
+      "nome": "E. Camargo Masked",
+      "foto": "/uploads/e-camargo-masked-5383817e.png",
+      "selecao": "Vietnã, Madagascar",
+      "gols": 9,
+      "assistencias": 17
+    },
+    {
+      "id": 8,
+      "nome": "Everto Camargo",
+      "foto": "/uploads/everto-camargo-488b1c43.png",
+      "selecao": "Palestina, Omã",
+      "gols": 46,
+      "assistencias": 15
+    },
+    {
+      "id": 5,
+      "nome": "Joseph Schorros",
+      "foto": "/uploads/joseph-schorros-88cc240e.png",
+      "selecao": "Guatemala",
+      "gols": 4,
+      "assistencias": 20
+    },
+    {
+      "id": 7,
+      "nome": "Hans Schorros",
+      "foto": "/uploads/hans-7876a7a4.jpg",
+      "selecao": "Paquistão, Palestina, Guatemala",
+      "gols": 8,
+      "assistencias": 10
+    },
+    {
+      "id": 4,
+      "nome": "Esqueleto de Barras",
+      "foto": "/uploads/esqueleto-3cec6386.jpg",
+      "selecao": "Gibraltar, Camboja, Guatemala, Omã, Lituânia",
+      "gols": 169,
+      "assistencias": 21
+    },
+    {
+      "id": 1,
+      "nome": "Johnny Schorros",
+      "foto": "/Estatisticas/imagesProfile/johnnyProfile.png",
+      "selecao": "Paquistão, Palestina, Vietnã, Madagascar",
+      "gols": 168,
+      "assistencias": 6
+    },
+    {
+      "id": 2,
+      "nome": "Cláudio Goodbarras",
+      "foto": "/Estatisticas/imagesProfile/claudioProfile.png",
+      "selecao": "San Marino, Gibraltar, Lituânia",
+      "gols": 32,
+      "assistencias": 7
+    }
+  ]
+}
