@@ -18,3 +18,20 @@ html.tema-evento #lateral #fim,html.tema-evento .ag,html.tema-evento #lateral se
 html.tema-evento #lateral #fim .m,html.tema-evento .ag-d,html.tema-evento .ag-j,html.tema-evento .ag-j.classico,html.tema-evento .ag-nav{background:var(--fd2);color:var(--tx);border-color:var(--borda)}
 html.tema-evento #lateral small,html.tema-evento .ag-sem{color:var(--sub)}html.tema-evento .ag-d.sel,html.tema-evento .ag-d:hover{background:var(--fd)}html.tema-evento .hoje .ag-n{background:var(--cor);color:var(--txb)}html.tema-evento .ag-dia{color:var(--tx)}
 html.tema-evento section#estat,html.tema-evento section#elenco,html.tema-evento section#lances,html.tema-evento section#fora{background:var(--fd2);border-color:var(--cor)}
+
+/* Leitura no tema da Copa. As superfícies claras conservam seu contraste. */
+html.festa-copa body { color: #fff !important; }
+html.festa-copa :is(.stock-ticker, .copaMoments, #titulo-news, .texto, .imagem-info p),
+html.festa-copa .texto :is(p, h1, h2, h3, h4, h5, h6, a),
+html.festa-copa .noticias a,
+html.festa-copa .noticia:hover {
+  color: #fff !important;
+}
+html.festa-copa :is(main > h1, main > h2, main > .titulo),
+html.festa-copa :is(main h1, main h5):not(:where(.card *, .grupo *, .av-historico *, #torcida *, .rolagem *, .tw-pop *, .hall *)) {
+  color: #fff !important;
+}
+html.festa-copa #lateral section :is(h1, h2, h3, h4, p, b, strong),
+html.festa-copa :is(.ag-d, .ag-j, .ag-nav) :is(b, strong, small, span) {
+  color: #fff8dc;
+}
