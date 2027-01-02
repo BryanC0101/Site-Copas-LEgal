@@ -1,0 +1,179 @@
+{
+  "tecnicos": [
+    {
+      "nome": "Andrey Malakovitch Djangovsky",
+      "foto": "",
+      "nacionalidade": "Rússia",
+      "selecao": "Equador",
+      "copas": "4",
+      "outrasCopas": "",
+      "obs": "Chegou a 6 finais de copa do mundo"
+    },
+    {
+      "nome": "Fedo Scafaldi",
+      "foto": "",
+      "nacionalidade": "Itália",
+      "selecao": "Macedônia do Norte",
+      "copas": "2",
+      "outrasCopas": "",
+      "obs": "Chegou a 2 finais de copa do mundo"
+    }
+  ],
+  "jogadores": [
+    {
+      "nome": "E. Camargo Masked",
+      "foto": "/uploads/e-camargo-masked-5383817e.png",
+      "selecao": "Vietnã, Madagascar, Macedônia do Norte",
+      "gols": "9",
+      "assistencias": "15",
+      "idade": "",
+      "copas": "1",
+      "outrasCopas": "",
+      "puskas": "",
+      "artilheiro": "",
+      "bolas": ""
+    },
+    {
+      "nome": "Everto Camargo",
+      "foto": "/uploads/everto-camargo-488b1c43.png",
+      "selecao": "Palestina, Omã, Hungria",
+      "gols": "37",
+      "assistencias": "10",
+      "idade": "",
+      "copas": "2",
+      "outrasCopas": "",
+      "puskas": "",
+      "artilheiro": "",
+      "bolas": ""
+    },
+    {
+      "nome": "Joseph Schorros",
+      "foto": "/uploads/joseph-schorros-88cc240e.png",
+      "selecao": "Guatemala",
+      "gols": "4",
+      "assistencias": "20",
+      "idade": "",
+      "copas": "",
+      "outrasCopas": "",
+      "puskas": "",
+      "artilheiro": "",
+      "bolas": ""
+    },
+    {
+      "nome": "Hans Schorros",
+      "foto": "/uploads/hans-7876a7a4.jpg",
+      "selecao": "Paquistão, Palestina, Guatemala",
+      "gols": "8",
+      "assistencias": "10",
+      "idade": "",
+      "copas": "1",
+      "outrasCopas": "",
+      "puskas": "",
+      "artilheiro": "",
+      "bolas": ""
+    },
+    {
+      "nome": "Esqueleto de Barras",
+      "foto": "/uploads/esqueleto-3cec6386.jpg",
+      "selecao": "Gibraltar, Camboja, Guatemala, Omã, Lituânia, Hungria",
+      "gols": "169",
+      "assistencias": "21",
+      "idade": "",
+      "copas": "4",
+      "outrasCopas": "",
+      "puskas": "",
+      "artilheiro": "",
+      "bolas": ""
+    },
+    {
+      "nome": "Johnny Schorros",
+      "foto": "/Estatisticas/imagesProfile/johnnyProfile.png",
+      "selecao": "Paquistão, Palestina, Vietnã, Madagascar, Macedônia do Norte",
+      "gols": "168",
+      "assistencias": "8",
+      "idade": "",
+      "copas": "2",
+      "outrasCopas": "Super Copa de Natal",
+      "puskas": "",
+      "artilheiro": "",
+      "bolas": ""
+    },
+    {
+      "nome": "Cláudio Goodbarras",
+      "foto": "/Estatisticas/imagesProfile/claudioProfile.png",
+      "selecao": "San Marino, Gibraltar, Lituânia",
+      "gols": "32",
+      "assistencias": "7",
+      "idade": "",
+      "copas": "1",
+      "outrasCopas": "",
+      "puskas": "",
+      "artilheiro": "",
+      "bolas": ""
+    }
+  ],
+  "trofeus": [
+    {
+      "nome": "Super Copa de Natal 2026",
+      "foto": "/uploads/trofeu-natalino-no-estadio-1-5190213f.png",
+      "vencedor": "Fedo Scafaldi",
+      "obs": ""
+    },
+    {
+      "nome": "Super Copa de Ano Novo 2026",
+      "foto": "/uploads/trofeu-dourado-ano-novo-2026-1-e2db18bc.png",
+      "vencedor": "Fedo Scafaldi",
+      "obs": ""
+    }
+  ],
+  "momentos": [],
+  "ranking": [],
+  "edicoes": [
+    {
+      "foto": "/uploads/espanha-597667aa.svg",
+      "nome": "Copa 1",
+      "campea": "Espanha",
+      "vice": "França",
+      "placar": "2x1",
+      "artilheiro": "",
+      "craque": "",
+      "historia": "",
+      "ano": "",
+      "data": "",
+      "estadio": "",
+      "bandeiraVice": "/uploads/franca-5ee6fe72.png",
+      "taca": "/uploads/pngtree-realistic-golden-world-cup-troph-7a07e03b.png",
+      "destaque": "",
+      "oculta": "",
+      "premios": [
+        {
+          "categoria": "Artilheiro",
+          "nome": "",
+          "foto": "/uploads/everto-camargo-41203882.png",
+          "pais": "",
+          "selecao": "",
+          "desc": ""
+        }
+      ],
+      "galeria": []
+    }
+  ],
+  "confrontos": [],
+  "recordes": [
+    {
+      "nome": "Maior placar em copas do mundo",
+      "valor": "12x2: OMÃ X CATAR",
+      "quem": "Andrey Malakovitch Djangovsky"
+    },
+    {
+      "nome": "Maior quantidade de gols feitas por um jogador",
+      "valor": "13 gols: Na Super Copa de Ano Novo",
+      "quem": "Johnny Schorros"
+    },
+    {
+      "nome": "Maior quantidade de gols feitas por um jogador em copas do mundo",
+      "valor": "9 gols: contra o Catar",
+      "quem": "Esqueleto de Barras"
+    }
+  ]
+}

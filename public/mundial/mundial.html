@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copa do Mundo</title><link rel="stylesheet" href="mundial.css"></head><body><main><a href="/">← PES21</a><header><div style="font-size:64px">🏆</div><h1>COPA DO MUNDO</h1></header><div id="topo" class="abas"></div><div id="c">Carregando…</div></main>
+<script src="/aovivo/aovivo.js"></script><script>
+(()=>{const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;},c=document.getElementById('c'),topo=document.getElementById('topo');let d,ed=0,aba=0;
+const img=n=>{const u=AoVivo.bandeira(n);if(!u)return el('span',null,n.slice(0,3).toUpperCase());const i=el('img');i.src=u;i.alt=i.title=n;return i;};
+function grupos(e){const g=el('div','grupos');e.grupos.forEach((x,k)=>{const card=el('section','grupo'),t=el('table'),cab=el('tr');card.style.animationDelay=k*.05+'s';['','J','V','E','D','SG','PTS'].forEach(h=>cab.append(el('th',null,h)));t.append(cab);
+ x.linhas.forEach((l,i)=>{const tr=el('tr',x.definido?(i<2||(i===2&&x.passa3)?'ok':'fora'):''),n=el('td');if(l.time)n.append(img(l.time),l.time);else n.textContent='A definir';tr.append(n,...[l.j,l.v,l.e,l.d,l.sg,l.pts].map(v=>el('td',null,v)));t.append(tr);});card.append(el('h3',null,'Grupo '+x.letra),t);g.append(card);});return g;}
+function bola(j,lado,e,grande){const t=j[lado].time,b=el('div','bola'+(j.venceu&&t!==j.venceu?' fora':'')+(grande?' campea':''));if(!t){b.textContent=j[lado].vaga||'';return b;}b.append(img(t));b.title=t;b.setAttribute('aria-label',t);const i=lado==='a'?0:1;if(!grande&&j.g[i]!=null)b.append(el('span','pl',j.g[i]+(j.p[i]!=null&&j.g[0]===j.g[1]?` (${j.p[i]})`:'')));return b;}
+function mata(e){const r=el('div','rola'),ch=el('div','chave'),nos={};const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');ch.append(svg);
+ const coluna=(f,lado)=>{const col=el('div','col'),js=e.fases[f].jogos,m=js.length/2;js.slice(lado*m,lado*m+m).forEach(j=>{const x=el('div','jg');x.append(bola(j,'a',e),bola(j,'b',e));nos[j.id]=x;col.append(x);});return col;};
+ const meio=el('div','col centro'),fim=e.fases[4].jogos[0],final=el('div','jg');final.append(bola(fim,'a',e),el('b',null,'FINAL'),bola(fim,'b',e));nos[fim.id]=final;
+ if(e.campeao){const j={a:{time:e.campeao},venceu:e.campeao,g:[]};meio.append(el('h2',null,'CAMPEÃO'),bola(j,'a',e,true),el('b',null,e.campeao));}
+ meio.append(final,el('small',null,'3º lugar'));const t=el('div','jg');t.style.flexDirection='row';t.append(bola(e.terceiro,'a',e),bola(e.terceiro,'b',e));meio.append(t);
+ [0,1,2,3].forEach(f=>ch.append(coluna(f,0)));ch.append(meio);[3,2,1,0].forEach(f=>ch.append(coluna(f,1)));r.append(ch);
+ // Linhas do chaveamento, desenhadas depois que a tela posiciona as bandeiras.
+ requestAnimationFrame(()=>{const base=ch.getBoundingClientRect();svg.setAttribute('width',base.width);svg.setAttribute('height',base.height);
+  for(const [id,no] of Object.entries(nos)){const [f,i]=id.split('-').map(Number);if(f===4)continue;const alvo=nos[`${f+1}-${Math.floor(i/2)}`],a=no.getBoundingClientRect(),b=alvo.getBoundingClientRect(),esq=a.left<b.left,x1=(esq?a.right:a.left)-base.left,x2=(esq?b.left:b.right)-base.left,y1=a.top+a.height/2-base.top,y2=b.top+b.height/2-base.top,p=document.createElementNS('http://www.w3.org/2000/svg','path');
+   p.setAttribute('d',`M${x1} ${y1}H${(x1+x2)/2}V${y2}H${x2}`);p.setAttribute('fill','none');p.setAttribute('stroke',esq?'#4ade80':'#f87171');p.setAttribute('stroke-width','2');svg.append(p);}});return r;}
+function desenhar(){const e=d.edicoes[ed];topo.replaceChildren();if(!e){c.textContent='A próxima Copa do Mundo ainda não foi montada.';return;}
+ if(d.edicoes.length>1){const s=el('select');s.setAttribute('aria-label','Edição');d.edicoes.forEach((x,i)=>s.add(new Option(`${x.numero}ª edição${x.campeao?' · '+x.campeao:''}`,i)));s.value=ed;s.onchange=()=>{ed=+s.value;desenhar();};topo.append(s);}
+ ['Fase de grupos','Eliminatórias'].forEach((n,i)=>{const b=el('button',i===aba?'on':'',n);b.onclick=()=>{aba=i;desenhar();};topo.append(b);});
+ const x=c.querySelector('.rola')?.scrollLeft;c.replaceChildren(aba?mata(e):grupos(e));if(aba&&x!=null)c.firstChild.scrollLeft=x;
+ if(!aba){const b=el('button',null,'Ver as eliminatórias →');b.onclick=()=>{aba=1;desenhar();scrollTo(0,0);};const w=el('div','abas');w.append(b);c.append(w);}}
+let antes='';const buscar=()=>fetch('/api/mundial').then(r=>r.text()).then(t=>{if(t!==antes){antes=t;const n=JSON.parse(t);if(!n.edicoes)throw Error();d=n;desenhar();}}).catch(()=>{antes='';c.textContent='Não foi possível carregar. Tentando de novo…';});buscar();setInterval(()=>document.hidden||buscar(),30000);})();
+</script><script src="/comum/menu.js"></script></body></html>
