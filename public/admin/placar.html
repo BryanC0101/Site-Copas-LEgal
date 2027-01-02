@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · Placar do PES</title>
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--navy:#10243b;--gold:#f4c95d;--green:#087f5b}
+    *{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{max-width:1040px;margin:0 auto;padding:22px 18px 92px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.top a{color:#245b88;text-decoration:none;font-weight:700}.brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#748196;font-weight:800}
+    h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:4px 0 18px}.intro{margin:-8px 0 22px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 7px 24px #1720330a}.card h2{margin:0 0 5px;font-size:19px}.help{color:var(--muted);margin:0 0 15px;font-size:13px}
+    input,select,textarea,button{font:inherit;border-radius:10px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;background:#fff;color:var(--ink);margin:4px 0 9px}textarea{resize:vertical}button{border:1px solid #cbd5e1;background:#fff;color:var(--ink);padding:10px 13px;min-height:42px;font-weight:650;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}button:hover{transform:translateY(-1px);border-color:#8aa2b8}button:disabled{opacity:.55;cursor:wait;transform:none}.primary{background:var(--navy);border-color:var(--navy);color:#fff}.danger{color:#a12626;border-color:#efc5c5}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.choices{display:flex;gap:7px;flex-wrap:wrap}.choices button{min-height:38px;padding:7px 11px}.choices button.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+    #placar{min-height:116px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#10243b,#21435c);color:white;text-align:center;padding:19px;margin-top:14px}.torneio-copa{background:linear-gradient(135deg,#153f77,#663889 58%,#c1842f)!important}.torneio-outro{background:linear-gradient(135deg,#16524b,#328076)!important}.scoreline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:100%}.team{font-size:clamp(15px,2.4vw,20px);font-weight:800}.score{font-size:clamp(32px,7vw,48px);font-weight:900;white-space:nowrap}.score small{display:block;font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:#a9bed4}.team small{display:block;font-size:12px;color:#b7c8d8;font-weight:600}.score.goal{animation:scoreFlash 1s ease-in-out 2;position:relative}.score.goal:after{content:'⚽';position:absolute;left:50%;top:-22px;font-size:20px;animation:ballFly 1.25s ease-out forwards}@keyframes scoreFlash{50%{color:#ffe37b;transform:scale(1.14);text-shadow:0 0 20px #facc15}}@keyframes ballFly{0%{opacity:0;transform:translate(-50%,25px) rotate(-35deg)}20%{opacity:1}100%{opacity:0;transform:translate(78px,-50px) rotate(330deg)}}
+    .status{display:inline-block;border-radius:999px;background:#ffffff20;padding:4px 10px;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.04em}.matchmeta{margin-top:7px;color:#d5e1ed;font-size:13px}.matchmeta b{color:#fff}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}.teams button{display:block;width:100%;text-align:left;margin:4px 0}.events,.history{list-style:none;padding:0;margin:12px 0 0}.events li,.history li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #edf0f4;padding:9px 0}.events li span,.history li span{min-width:0}.history li small{display:block;color:var(--muted)}.empty{color:var(--muted);padding:12px 0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.statusbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(720px,calc(100% - 32px));background:#10243b;color:white;padding:12px 16px;border-radius:12px;box-shadow:0 9px 35px #17203333;font-size:14px}.statusbar:empty{display:none}label{font-weight:700;font-size:13px}#historico{margin-top:16px}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 90px}.card{padding:16px}.teams{grid-template-columns:1fr}.top{align-items:flex-start}.scoreline{gap:6px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a href="/admin/">← Voltar ao painel</a><span class="brand">PES21 · controle ao vivo</span></div>
+  <h1>⚽ Placar do PES</h1>
+  <p class="intro">A partida enviada pelo programa aparece aqui automaticamente. Escolha a competição para orientar o placar, o visual e os comentários da torcida IA.</p>
+  <div class="grid">
+    <section class="card">
+      <h2>Partida atual</h2><p class="help">Atualiza automaticamente enquanto o programa estiver enviando o jogo.</p>
+      <div id="placar">Carregando…</div>
+      <div class="toolbar" style="margin-top:12px"><button class="danger" id="remover">Tirar a partida do ar</button></div>
+    </section>
+    <section class="card">
+      <h2>Competição</h2><p class="help">Esta configuração fica ligada somente à partida atual.</p>
+      <label for="competicao">Tipo de jogo</label>
+      <select id="competicao"><option value="amistoso">Amistoso</option><option value="copa">Copa do Mundo</option><option value="outro">Torneio personalizado</option></select>
+      <label id="nomeLabel" for="nome" hidden>Nome do torneio</label><input id="nome" maxlength="60" placeholder="Ex.: Copa das Nações" hidden>
+      <label id="faseLabel" for="fase" hidden>Fase (opcional)</label><input id="fase" maxlength="60" placeholder="Ex.: Final" hidden>
+      <button class="primary" id="salvarCompeticao" disabled>Salvar competição</button>
+    </section>
+    <section class="card">
+      <h2>Marcar lance</h2><p class="help">Os gols marcados aqui ajudam a torcida IA a reagir no momento.</p>
+      <div class="choices" id="tipos"></div><div id="lados" class="teams" style="margin-top:12px"></div>
+      <p class="help" style="margin-top:12px">Primeiro escolha o lance. Depois toque no jogador ou em “Sem nome”.</p>
+    </section>
+    <section class="card">
+      <h2>Lances da partida</h2><p class="help">Se precisar, remova um lance incorreto e registre novamente.</p><ul id="lista" class="events"></ul>
+    </section>
+  </div>
+  <section id="historico" class="card"><h2>Histórico do placar ao vivo</h2><p class="help">Partidas recebidas pelo programa do PES, separadas dos jogos simulados pela IA.</p><ul id="hist" class="history"></ul></section>
+</main>
+<div id="m" class="statusbar" role="status" aria-live="polite">Carregando…</div>
+<script>
+const $=id=>document.getElementById(id);
+const TIPOS={gol:'⚽ Gol',penalti_gol:'⚽ Gol de pênalti',penalti_erro:'❌ Pênalti perdido',gol_contra:'⚽ Gol contra',amarelo:'🟨 Amarelo',vermelho:'🟥 Vermelho'};
+const ESTADOS={ao_vivo:'AO VIVO',pausado:'PAUSADO',jogo_parado:'JOGO SEM RESPONDER',sem_sinal:'SEM SINAL DO PC',encerrado:'ENCERRADO'};
+let csrf,tipo='gol',dados={times:{}},ocupado=false,ultimoId='',ultimoPlacar='',certeza=0;
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
+const aviso=t=>{$('m').textContent=t||''};
+async function api(corpo){const r=await fetch('/api/placar/controle',corpo?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(corpo)}:{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.erro||'Falha no placar.');return d;}
+function escolherTipo(){ $('tipos').replaceChildren(...Object.entries(TIPOS).map(([k,n])=>{const b=el('button',n,tipo===k?'sel':'');b.onclick=()=>{tipo=k;escolherTipo();};return b;})); }
+function atualizarCampos(){const outro=$('competicao').value==='outro',fase=$('competicao').value!=='amistoso';$('nome').hidden=$('nomeLabel').hidden=!outro;$('fase').hidden=$('faseLabel').hidden=!fase;}
+$('competicao').onchange=atualizarCampos;atualizarCampos();escolherTipo();
+function nomeDe(id){return dados.times[id]?.nome||[dados.partida?.mandante,dados.partida?.visitante].find(t=>t?.id===id)?.nome||`Time ${id}`;}
+function timeBtn(lado,time){const box=el('div'),h=el('strong',time.nome),jogadores=[...(time.jogadores||[]),''];box.append(h);for(const nome of jogadores){const b=el('button',nome||'Sem nome');b.onclick=()=>agir({op:'evento',tipo,lado,jogador:nome},`${TIPOS[tipo]} marcado para ${nome||time.nome}.`);box.append(b);}return box;}
+function desenhar(d){dados=d;const p=d.partida,card=$('placar');
+  if(!p){card.className='';card.textContent='Nenhuma partida do programa está no ar agora.';$('salvarCompeticao').disabled=true;$('lados').replaceChildren();$('lista').replaceChildren(el('li','Nenhum lance registrado.','empty'));historico(d.historico);return;}
+  card.className=p.tipo_torneio==='copa'?'torneio-copa':p.tipo_torneio==='outro'?'torneio-outro':'';
+  const id=String(p.id_partida),placar=`${p.gols_mandante}-${p.gols_visitante}`,gol=ultimoId===id&&ultimoPlacar&&ultimoPlacar!==placar;
+  const score=el('div',`${p.gols_mandante} x ${p.gols_visitante}`,'score'+(gol?' goal':''));score.append(el('small',p.competicao||'Amistoso'));
+  const line=el('div',null,'scoreline'),a=el('div',p.mandante.nome,'team'),b=el('div',p.visitante.nome,'team');
+  a.append(el('small','MANDANTE'));b.append(el('small','VISITANTE'));line.append(a,score,b);
+  const content=document.createDocumentFragment();content.append(line,el('span',ESTADOS[p.estado]||'AO VIVO','status'),el('div',`${p.minuto??0}' · ${p.fase||'Programa do PES'}`,'matchmeta'));card.replaceChildren(content);
+  if(id!==ultimoId){$('competicao').value=p.tipo_torneio||'amistoso';$('nome').value=p.tipo_torneio==='outro'?p.competicao:'';$('fase').value=p.fase||'';atualizarCampos();}
+  ultimoId=id;ultimoPlacar=placar;$('salvarCompeticao').disabled=false;
+  $('lados').replaceChildren(timeBtn('mandante',p.mandante),timeBtn('visitante',p.visitante));
+  $('lista').replaceChildren(...(p.eventos||[]).slice().reverse().map(e=>{const li=el('li'),desc=el('span',`${e.minuto??0}' ${TIPOS[e.tipo]||e.tipo}: ${e.jogador||'sem nome'} · ${p[e.lado]?.nome||''}`),bt=el('button','Apagar');bt.onclick=()=>agir({op:'apagar',id:e.id},'Lance apagado.');li.append(desc,bt);return li;}));
+  if(!p.eventos?.length)$('lista').append(el('li','Nenhum lance registrado.','empty'));
+  historico(d.historico);
+}
+function historico(lista){$('hist').replaceChildren(...(lista||[]).slice(0,20).map(j=>{const li=el('li'),data=j.fim_em?new Date(j.fim_em):new Date(j.recebido),label=`${j.mandante?.nome||'Seleção'} ${j.gols_mandante??0} x ${j.gols_visitante??0} ${j.visitante?.nome||'Seleção'}`,txt=el('span',label),small=el('small',`${data.toLocaleDateString('pt-BR')} · ${j.competicao||'Amistoso'}${j.fase?' · '+j.fase:''}`);txt.append(small);li.append(txt);return li;}));if(!lista?.length)$('hist').append(el('li','As partidas encerradas aparecerão aqui.','empty'));}
+async function agir(corpo,ok){if(ocupado)return;ocupado=true;try{dados=await api(corpo);desenhar(dados);aviso(ok);}catch(e){aviso(e.message||'Falha ao salvar.');}finally{ocupado=false;}}
+$('salvarCompeticao').onclick=()=>{if(!dados.partida)return;agir({op:'competicao',tipo:$('competicao').value,nome:$('nome').value,fase:$('fase').value},'Competição salva para esta partida.');};
+$('remover').onclick=()=>{if(Date.now()-certeza>5000){certeza=Date.now();return aviso('Toque novamente para retirar a partida atual.');}certeza=0;agir({op:'remover'},'Partida retirada do ar.');};
+async function atualizar(){if(!ocupado&&!document.hidden){try{desenhar(await api());}catch(e){aviso(e.message||'Falha ao atualizar o placar.');}}setTimeout(atualizar,3000);}
+(async()=>{try{const s=await(await fetch('/api/admin/status',{cache:'no-store'})).json();if(!s.logado){$('placar').textContent='Entre no painel de administração e volte aqui.';aviso('Sessão necessária.');return;}csrf=s.csrf;await atualizar();aviso('Conectado ao placar.');}catch{aviso('Sem conexão. Recarregue a página.');}})();
+</script>
+</body>
+</html>

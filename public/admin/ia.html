@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin · IA</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:700px;margin:auto;padding:16px}#c div{padding:10px 14px;border-radius:14px;margin:8px 0;background:#eef0f2;white-space:pre-wrap}#c .eu{background:#0d1b2a;color:#fff;margin-left:15%}textarea,button{font:inherit;padding:10px;box-sizing:border-box}textarea{width:100%}</style></head><body>
+<a href="/admin/">← Voltar ao admin</a><h1>🤖 Conversar com a IA</h1><p>Peça como ela deve se portar. Ex.: “pegue mais leve com o Cláudio” ou “notícias com mais humor”.</p><div id="c"></div><textarea id="t" rows="3" placeholder="Sua mensagem"></textarea><button id="e">Enviar</button>
+<h2>Regras que ela está seguindo</h2><textarea id="d" rows="8"></textarea><button id="s">Salvar regras</button><p id="m" role="status"></p><script>
+const $=i=>document.getElementById(i),hist=[];let csrf;
+const post=async c=>{const r=await fetch('/api/admin/torcida',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({acao:'chat',...c})}),d=await r.json();if(!r.ok)throw Error(d.erro);return d;};
+const fala=(de,texto)=>{hist.push({de,texto});const d=document.createElement('div');d.className=de;d.textContent=texto;$('c').append(d);};
+$('e').onclick=async()=>{const v=$('t').value.trim();if(!v)return;fala('eu',v);$('t').value='';$('e').disabled=true;$('m').textContent='Pensando…';try{const d=await post({mensagens:hist});fala('ia',d.resposta);$('d').value=d.diretrizes;$('m').textContent='';}catch(x){$('m').textContent=x.message;}$('e').disabled=false;};
+$('s').onclick=async()=>{try{await post({diretrizes:$('d').value});$('m').textContent='Regras salvas.';}catch(x){$('m').textContent=x.message;}};
+(async()=>{const s=await (await fetch('/api/admin/status')).json();if(!s.logado){$('m').textContent='Faça login em /admin/ e volte aqui.';return;}csrf=s.csrf;$('d').value=(await (await fetch('/api/admin/torcida')).json()).diretrizes||'';})();
+</script></body></html>
